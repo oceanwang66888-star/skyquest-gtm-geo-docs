@@ -223,6 +223,26 @@ html, body {
     });
   }catch(e){}
 })();
+</script>
+<style id="doc-protect">
+html,body{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;-webkit-touch-callout:none}
+img,a{-webkit-user-drag:none}
+::selection{background:transparent}
+@media print{body>*{visibility:hidden!important}body:after{content:'本文档受保护,禁止打印';visibility:visible!important;position:absolute;top:40%;left:0;width:100%;text-align:center;font-size:20px}}
+</style>
+<script>
+(function(){
+  function stop(e){e&&e.preventDefault&&e.preventDefault();return false;}
+  ['contextmenu','selectstart','copy','cut','paste','dragstart'].forEach(function(t){
+    document.addEventListener(t,stop,false);
+  });
+  document.addEventListener('keydown',function(e){
+    var k=e.keyCode||e.which,c=e.ctrlKey||e.metaKey,s=e.shiftKey;
+    if(k===123||k===44)return stop(e);
+    if(c&&!s&&(k===83||k===80||k===85||k===67||k===88||k===86||k===65))return stop(e);
+    if(c&&s&&(k===73||k===74||k===67))return stop(e);
+  },false);
+})();
 </script></head>
 <body>
 <div class="copyright-header">
