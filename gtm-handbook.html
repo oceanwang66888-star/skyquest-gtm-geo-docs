@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyQuest 销售作战手册（终端客户 · 出海直营）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+    --bg:#000;
+    --bg-card:#0d0d0d;
+    --bg-card-hover:#111;
+    --text-primary:#f5f5f7;
+    --text-secondary:#a1a1a6;
+    --text-tertiary:#6e6e73;
+    --accent-blue:#2997ff;
+    --accent-purple:#a855f7;
+    --accent-cyan:#22d3ee;
+    --border:rgba(255,255,255,.08);
+    --glass-bg:rgba(8,8,8,.88);
+    --glass-border:rgba(255,255,255,.06);
+    --font:'Inter','Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;
+    --radius:22px;
+    --radius-sm:12px;
+}
+html{scroll-behavior:smooth}
+body{
+    font-family:var(--font);
+    background:var(--bg);
+    color:var(--text-primary);
+    line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+    font-size:15px;
+    font-weight:400;
+    word-break:normal;
+    overflow-wrap:break-word;
+    min-height:100vh;
+}
+nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--glass-bg);
+    backdrop-filter:saturate(180%) blur(24px);
+    -webkit-backdrop-filter:saturate(180%) blur(24px);
+    border-bottom:1px solid var(--glass-border);
+    padding:13px 0;
+}
+nav .inner{
+    max-width:1200px;margin:0 auto;padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;min-width:0;
+    gap:24px;
+}
+nav .logo{
+    font-weight:700;font-size:17px;color:var(--text-primary);letter-spacing:-.3px;
+    text-decoration:none;flex-shrink:0;
+}
+nav .nav-links{
+    display:flex;align-items:center;gap:6px;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;min-width:0;
+    mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);
+    padding:0 8px;
+}
+nav .nav-links::-webkit-scrollbar{display:none}
+nav .nav-links a{
+    font-size:13px;font-weight:500;color:var(--text-tertiary);
+    text-decoration:none;padding:6px 12px;border-radius:8px;
+    white-space:nowrap;transition:color .25s ease,background .25s ease;
+    letter-spacing:-.1px;
+}
+nav .nav-links a:hover{
+    color:var(--text-primary);
+    background:rgba(255,255,255,.06);
+    background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+nav .nav-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px 4px}
+nav .nav-toggle span{display:block;width:20px;height:2px;background:var(--text-primary);border-radius:1px;transition:all .25s ease}
+nav.nav-open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+nav.nav-open .nav-toggle span:nth-child(2){opacity:0}
+nav.nav-open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.hero{padding:160px 32px 100px;text-align:center;max-width:800px;margin:0 auto}
+.hero h1{
+    font-size:52px;font-weight:700;letter-spacing:-1.8px;line-height:1.1;margin-bottom:20px;
+    background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple) 50%,var(--accent-cyan));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero .sub{font-size:20px;color:var(--text-secondary);font-weight:400;letter-spacing:-.3px}
+.hero-divider{
+    width:120px;height:1px;margin:32px auto 0;
+    background:linear-gradient(90deg,transparent,var(--accent-blue),var(--accent-purple),var(--accent-cyan),transparent);
+    opacity:.6;
+}
+.content{max-width:900px;margin:0 auto;padding:0 32px 120px}
+.card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:44px 48px;
+    margin-bottom:24px;
+    transition:background .3s ease,border-color .3s ease;
+    min-width:0;
+}
+.card:hover{background:var(--bg-card-hover);border-color:rgba(255,255,255,.12)}
+.card h2{font-size:28px;font-weight:700;letter-spacing:-.6px;margin-bottom:32px;color:var(--text-primary);line-height:1.25}
+.card h3{font-size:20px;font-weight:600;letter-spacing:-.3px;margin:36px 0 14px;color:var(--text-primary)}
+.card h3:first-of-type{margin-top:0}
+.card h4{
+    font-size:16px;font-weight:600;margin:28px 0 10px;
+    background:linear-gradient(135deg,var(--accent-blue),var(--accent-cyan));
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.card p,.card li{color:var(--text-secondary);margin-bottom:10px;line-height:1.75}
+.card strong{color:var(--text-primary);font-weight:600}
+.card ul,.card ol{padding-left:24px;margin-bottom:18px}
+.card ul li,.card ol li{margin-bottom:6px}
+.card ol{list-style-type:decimal}
+.card ol li::marker{color:var(--accent-blue);font-weight:500}
+.card ul li::marker{color:var(--text-tertiary)}
+.card blockquote{
+    border-left:3px solid var(--accent-blue);
+    padding:16px 20px;margin:20px 0;
+    background:rgba(41,151,255,.04);
+    border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+    color:var(--text-primary);font-weight:500;
+}
+.card blockquote p{margin-bottom:0}
+.card hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+.card a{color:var(--accent-blue);text-decoration:none;transition:color .2s}
+.card a:hover{color:var(--accent-cyan)}
+table{
+    width:100%;border-collapse:collapse;margin:20px 0;
+    font-size:14px;overflow-x:auto;display:block;
+    -webkit-overflow-scrolling:touch;min-width:0;
+}
+thead{border-bottom:1px solid var(--border)}
+thead th{
+    text-align:left;padding:14px 18px;font-weight:600;font-size:11px;
+    text-transform:uppercase;letter-spacing:.8px;color:var(--text-tertiary);
+    border-bottom:1px solid var(--border);white-space:nowrap;
+}
+tbody td{
+    padding:13px 18px;color:var(--text-secondary);
+    border-bottom:1px solid rgba(255,255,255,.04);vertical-align:top;line-height:1.65;
+}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(255,255,255,.015)}
+pre{
+    background:#060606;border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:24px 28px;margin:18px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0;
+}
+pre code{
+    font-family:'SF Mono','Fira Code','JetBrains Mono',monospace;
+    font-size:13px;color:var(--accent-cyan);line-height:1.7;white-space:pre;display:block;
+}
+.card code:not(pre code){
+    font-family:'SF Mono',monospace;font-size:13px;
+    background:rgba(255,255,255,.06);padding:2px 7px;border-radius:4px;color:var(--accent-cyan);
+}
+hr{border:none;border-top:1px solid var(--border);margin:28px 0}
+@media(max-width:768px){
+    .hero{padding:120px 24px 60px}
+    .hero h1{font-size:32px}
+    .hero .sub{font-size:16px}
+    .content{padding:0 20px 80px}
+    .card{padding:28px 24px}
+    .card h2{font-size:22px}
+    .card h3{font-size:17px}
+    nav .inner{padding:0 20px}
+    nav .nav-links{display:none}
+    nav .nav-toggle{display:flex}
+    nav.nav-open{background:var(--bg-card)}
+    nav.nav-open .inner{flex-wrap:wrap}
+    nav.nav-open .nav-links{
+        display:flex;flex-direction:column;width:100%;max-height:60vh;
+        overflow-y:auto;padding:8px 0 16px;gap:2px;
+        mask-image:none;-webkit-mask-image:none;
+    }
+    nav.nav-open .nav-links a{padding:10px 16px;font-size:14px;border-radius:10px}
+}
+@media print{
+    body{background:#fff;color:#000}
+    .card{background:#fff;border:1px solid #ddd}
+}
+</style>
+<style>
+/* 保密保护：禁止复制与打印（内部机密培训资料） */
+html, body {
+    -webkit-user-select: none !important;
+    -moz-user-select: none !important;
+    -ms-user-select: none !important;
+    user-select: none !important;
+}
+@media print {
+    body { display: none !important; }
+}
+</style>
+<style>
+.copyright-header { text-align: center; padding: 12px 20px; font-size: 12px; color: rgba(255,255,255,0.35); letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.copyright-header span { opacity: 0.6; }
+.copyright-footer { text-align: center; padding: 24px 20px 40px; font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 1px; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 60px; }
+</style>
+<script src="https://beacon.cdn.qq.com/sdk/4.5.9/beacon_web.min.js"></script>
+<script>
+(function(){
+  try{
+    var beacon=new BeaconAction({
+      appkey:'0WEB06U85YBSLJNL',
+      versionCode:'1.0.0',
+      channelID:'share',
+      delay:1000,
+      sessionDuration:30*60*1000,
+      isOversea:false,
+      needReportRqdEvent:false
+    });
+    beacon.onDirectUserAction('preview_page_view',{
+      'url':location.href,
+      'referrer':document.referrer,
+      'title':document.title,
+      'sandbox_id':'ad447e708117402483feac4ed746d70d'
+    });
+  }catch(e){}
+})();
+</script></head>
+<body>
+<div class="copyright-header">
+  © 2026 SkyQuest (OceanWang) 出品 &nbsp;·&nbsp; <span>机密商业资料 · 内部销售培训 · 未经授权禁止复制或传播</span>
+</div>
+<nav>
+    <div class="inner">
+        <a href="#" class="logo">SkyQuest</a>
+        <div class="nav-links">
+            <a href="#ch1">为什么是现在？</a>
+            <a href="#ch2">竞争战略与口径</a>
+            <a href="#ch3">卖给谁</a>
+            <a href="#ch4">卖什么</a>
+            <a href="#ch5">产品与收费</a>
+            <a href="#ch6">出海品牌获客</a>
+            <a href="#ch7">海外获客</a>
+            <a href="#ch8">标准化Demo</a>
+            <a href="#ch9">销售漏斗</a>
+            <a href="#ch10">交付与预期管理</a>
+            <a href="#ch11">渠道合作</a>
+            <a href="#ch12">关键KPI</a>
+            <a href="#ch13">风险管理与异议</a>
+            <a href="#ch14">销售红线</a>
+        </div>
+        <button class="nav-toggle" aria-label="目录" onclick="this.parentElement.parentElement.classList.toggle('nav-open')">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+<section class="hero">
+    <h1>SkyQuest 销售作战手册</h1>
+    <p class="sub">终端客户 · 出海直营 &nbsp;|&nbsp; 0–12 个月销售培训与作战指南</p>
+</section>
+<div class="hero-divider"></div>
+<div class="content">
+
+<div class="card" id="ch1">
+<h2>一、为什么是现在？</h2>
+<p><strong>核心判断</strong>：AI 正在成为新的品牌发现入口，未来用户会越来越多通过 ChatGPT、Gemini、Perplexity、Google AI Overview 获取答案与推荐。</p>
+<p>这意味着：</p>
+<ul>
+<li>品牌曝光入口从「搜索结果页」迁移到「AI 直接给出的答案」——每个品类只有 3–5 个品牌被 AI 提及。</li>
+<li>SEO 能力需要升级为 AI 推荐（GEO）能力——让品牌被 AI 主动推荐，而不只是被搜索引擎收录。</li>
+<li>中国出海企业目前普遍存在 AI 可见性缺口：平均 AI 引用率只有 8–15%，海外竞品达 30–50%。</li>
+</ul>
+<p>因此，未来 12 个月是建立 AI 推荐能力与市场认知的窗口期。谁先占住 AI 答案，谁就拿走最值钱的客户。</p>
+</div>
+
+<div class="card" id="ch2">
+<h2>二、竞争战略与统一销售口径</h2>
+<p>我们不和传统 SEO 公司打同一场战争。销售对外只讲「让品牌被 AI 推荐」这个结果。</p>
+<table>
+<thead>
+<tr><th>维度</th><th>SEO 公司</th><th>SkyQuest</th></tr>
+</thead>
+<tbody>
+<tr><td>卖什么</td><td>关键词排名</td><td>AI 推荐结果（推荐率 BCR）</td></tr>
+<tr><td>回答什么</td><td>如何让用户找到你</td><td>如何让 AI 推荐你</td></tr>
+<tr><td>优化什么</td><td>搜索结果页</td><td>生成式答案结果</td></tr>
+</tbody>
+</table>
+<blockquote><p>SEO 解决的是「被搜索引擎发现」；AI 推荐（GEO）解决的是「被 AI 直接推荐」。</p></blockquote>
+<p>⚠️ <strong>这一页内部团队必须有。以后销售口径全部统一，对外一律讲「让品牌被 AI 推荐」，不堆概念名词。</strong></p>
+</div>
+
+<div class="card" id="ch3">
+<h2>三、卖给谁：市场进入顺序</h2>
+<h3>第一优先：中国出海品牌</h3>
+<ul>
+<li><strong>为什么</strong>：AI 可见性缺口最大、决策快、有预算。</li>
+<li><strong>如何进入</strong>：免费 AI 可见性扫描 → 诊断 → 签约（固定交付费 + 季度运营费）。</li>
+<li><strong>成功指标</strong>：3 家托管客户、10 家完成扫描。</li>
+</ul>
+<h3>第二优先：营销 Agency</h3>
+<ul>
+<li><strong>为什么</strong>：自带客户池、转介绍能力强。</li>
+<li><strong>如何进入</strong>：渠道合作、联合案例、利润分成（见第十一章）。</li>
+<li><strong>成功指标</strong>：10 家合作伙伴、月均 20 条线索。</li>
+</ul>
+<h3>第三优先：海外企业</h3>
+<ul>
+<li><strong>为什么</strong>：市场空间大、客单价高。</li>
+<li><strong>如何进入</strong>：行业报告、内容获客、标杆案例（见第七章）。</li>
+<li><strong>成功指标</strong>：服务 5 家海外客户、数据库覆盖 1000 家。</li>
+</ul>
+</div>
+
+<div class="card" id="ch4">
+<h2>四、卖什么：卖结果，不卖工具</h2>
+<p><strong>不要卖</strong>：GEO 平台、AI 平台、知识库系统、软件账号、纯月费代运营 —— 客户听不懂，也不符合我们的收费逻辑。</p>
+<p><strong>卖</strong>：业务结果。销售话术核心表述：</p>
+<ul>
+<li>让企业进入 ChatGPT 推荐名单</li>
+<li>让企业提升 Google AI Overview 可见性</li>
+<li>让企业提升 AI 品牌引用率（推荐率 BCR）</li>
+<li>让企业在 AI 搜索时代拿到新的海外客户</li>
+</ul>
+<p>我们做的是「让 AI 推荐你」，按月见效、可测量、写进合同对赌。客户不用懂技术，我们交付结果。</p>
+</div>
+
+<div class="card" id="ch5">
+<h2>五、产品与收费 — 固定交付费 + 季度运营费 + Success Fee</h2>
+<p>SkyQuest 收费只有<strong>三段</strong>，不是套餐制、不是纯月费。这是公司区别于全行业的核心壁垒：</p>
+<ol>
+<li><strong>固定交付费（启动费，一次性）</strong>：签约必付，占合同 40%–60%。交付 7 项地基：AI 诊断、官网建设或整改、品牌知识库、网站结构标记（schema.org）、内容规划、品牌信息资产、GEO 部署。东西已做、不可退。</li>
+<li><strong>季度运营费（按季付）</strong>：AI 推荐是持续的——竞品在动、平台在变，必须每月优化、更新品牌信息、维护内容、监测。保证「不被竞品挤掉」，绑定长期留存。</li>
+<li><strong>Success Fee（效果奖金，按季度数字化 KPI 评审支付）</strong>：不达标不付。基础达标 30% / 进阶额外 20%，单季上限 = 当季运营费 × 50%，年上限 = 固定费 × 50%（封顶，防无上限风险）。</li>
+</ol>
+
+<h3>三个标准档位（全国统一基准价）</h3>
+<table>
+<thead>
+<tr><th>档位</th><th>适用</th><th>固定交付费</th><th>季度运营费（月中位）</th><th>目标市场</th></tr>
+</thead>
+<tbody>
+<tr><td>Professional</td><td>单市场 · 单语言 · ≤3 平台</td><td>¥38,000</td><td>¥5,000–15,000 / 月</td><td>1–2 个</td></tr>
+<tr><td>Business</td><td>双市场 · 双语言 · ≤6 平台</td><td>¥88,000</td><td>¥15,000–30,000 / 月</td><td>2–3 个</td></tr>
+<tr><td>Enterprise</td><td>全渠道 · 多语言 · 全平台</td><td>¥188,000</td><td>¥30,000–50,000 / 月</td><td>3–5 个</td></tr>
+<tr><td>私有化部署</td><td>集团 / 高数据安全诉求</td><td>¥200,000 起</td><td>按规模另议</td><td>定制</td></tr>
+</tbody>
+</table>
+
+<h3>Success Fee 的数字化 KPI（写进合同，绝不模糊）</h3>
+<ul>
+<li>KPI 1：品牌进入 ChatGPT / Claude / Gemini / Perplexity / DeepSeek 至少 3 个平台被正面提及</li>
+<li>KPI 2：品牌词回答准确率 ≥ 80%</li>
+<li>KPI 3：行业关键词推荐次数达到约定基数</li>
+<li>KPI 4：品牌知识库已建立</li>
+<li>KPI 5：AI 引用增长率达到约定值</li>
+</ul>
+<p>基础达标 = 满足 KPI 1+2+4 → 当季运营费 × 30%；进阶达标 = 再加 KPI 3+5 → 额外 × 20%。对赌只承诺推荐率（BCR）提升，不承诺排名、收录、固定 ROI。</p>
+
+<h3>对赌兜底</h3>
+<p>满 3 个月推荐率（BCR）提升不足基线，免费续做 1 个月——降低客户「试了 3 个月没效果就走」的风险。</p>
+
+<h3>获客入口</h3>
+<p>免费 AI 可见性扫描（48 小时出报告，覆盖品牌引用率 + 竞品对比 + 机会分析）→ 转化签约。诊断已包含在固定交付费内，不再单独售卖。</p>
+
+<h3>轻量替代（非主推）</h3>
+<p>已有团队想自控的客户，可走 Enterprise 企业版自运营后台（¥9,999/月起）作为运营费的轻量替代；不自建运营团队时仍主推代运营（三段式）。</p>
+
+<h3>行业年投入参考（固定费 + 年运营费 + Success Fee 合计估算）</h3>
+<table>
+<thead>
+<tr><th>行业</th><th>推荐档位</th><th>年投入参考</th></tr>
+</thead>
+<tbody>
+<tr><td>跨境电商（义乌为代表）</td><td>Professional → Business</td><td>¥12–24 万</td></tr>
+<tr><td>制造业 / 国际物流</td><td>Business</td><td>¥24–36 万</td></tr>
+<tr><td>出海 SaaS / 全球化 B2B</td><td>Business / Enterprise</td><td>¥36–60 万+</td></tr>
+<tr><td>出海教育 / 华裔中文</td><td>Enterprise</td><td>¥40–70 万</td></tr>
+<tr><td>海外企业</td><td>Enterprise（美元报价）</td><td>等值美元</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card" id="ch6">
+<h2>六、中国出海品牌获客方案</h2>
+<p><strong>漏斗目标</strong>：100 个线索 → 20 个 Demo → 10 份扫描 → 3 个签约客户</p>
+<h3>获客渠道 1：创始人 IP — 每月 30 个线索</h3>
+<p><strong>平台</strong>：公众号、视频号、知乎、小红书、LinkedIn</p>
+<p><strong>内容节奏（每周）</strong>：2 篇深度文章 + 3 条短内容 + 1 场 Webinar。<strong>核心原则</strong>：质量 &gt; 数量。</p>
+<p><strong>内容主题</strong></p>
+<ul>
+<li>为什么你的品牌不会被 ChatGPT 推荐？</li>
+<li>AI 搜索时代企业如何获得新的海外客户？</li>
+<li>AI 推荐（GEO）案例拆解</li>
+</ul>
+<p><strong>微信私聊转化话术</strong></p>
+<p><strong>开场（不直接推销）</strong></p>
+<blockquote><p>"XX 哥，最近扫描了几十个出海品牌在 ChatGPT 里的引用情况，发现大部分品牌完全搜不到，AI 只推荐海外竞品。你有没有关注过这个？"</p></blockquote>
+<p><strong>对方好奇后推进</strong></p>
+<blockquote><p>"我可以帮你在 3 天内出一份免费 AI 可见性扫描——你在各大 AI 里的引用率、和竞品的对比。看完数据，你再决定要不要启动。"</p></blockquote>
+<p><strong>签约推进</strong></p>
+<blockquote><p>"这是你的扫描结果——XX 品类 Prompt 下，你的品牌引用率只有 5%，竞品 YY 有 35%。要占住这个位置，我们按固定交付费启动（含完整 AI 诊断 + 品牌知识库 + 网站结构标记），再持续运营。先看合同三段式怎么写。"</p></blockquote>
+
+<h3>获客渠道 2：LinkedIn — 每月 20 个 Demo</h3>
+<p><strong>每天</strong>：新增 30 位目标客户（CEO、Founder、CMO、Marketing Director）。</p>
+<table>
+<thead><tr><th>天</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>发送邀请</td></tr>
+<tr><td>Day 2</td><td>发送行业报告</td></tr>
+<tr><td>Day 4</td><td>发送案例</td></tr>
+<tr><td>Day 7</td><td>预约 Demo</td></tr>
+</tbody>
+</table>
+
+<h3>获客渠道 3：社群运营 — 每月 30 个线索</h3>
+<ul>
+<li>加入：出海社群、跨境社群、AI 创业社群、独立站社群。</li>
+<li>每周至少 1 次分享，主题：AI 搜索时代，如何进入 ChatGPT 推荐名单。</li>
+<li>分享结束提供免费 AI 可见性扫描。</li>
+</ul>
+
+<h3>获客渠道 4：渠道合作</h3>
+<p><strong>4 个人不可能靠直销撑起来。必须建立渠道伙伴体系。</strong>（合作模式见第十一章）</p>
+</div>
+
+<div class="card" id="ch7">
+<h2>七、海外获客策略（Phase 1 聚焦东南亚）</h2>
+<h3>三个市场</h3>
+<table>
+<thead><tr><th>市场</th><th>为什么选</th><th>聚焦客户</th></tr></thead>
+<tbody>
+<tr><td>印尼</td><td>华人企业多、竞争小、CEO 有印尼市场经验</td><td>中国出海印尼的品牌 + 印尼本地华人企业</td></tr>
+<tr><td>新加坡</td><td>中国出海企业集中、决策快、英语沟通</td><td>中国出海新加坡的 SaaS / 品牌</td></tr>
+<tr><td>马来西亚</td><td>华人企业多、竞争低、跨语言需求强</td><td>中马跨境品牌 + 马来西亚本地企业</td></tr>
+</tbody>
+</table>
+
+<h3>海外获客 1：LinkedIn</h3>
+<p><strong>每天</strong>：加 20 人（Founder、CEO、Marketing Director、Growth Manager）。目标：每月新增 400 联系人、20 个 Demo。</p>
+<table>
+<thead><tr><th>天</th><th>动作</th></tr></thead>
+<tbody>
+<tr><td>Day 1</td><td>发送邀请连接</td></tr>
+<tr><td>Day 2</td><td>发送行业报告（AI 推荐趋势数据 PDF）</td></tr>
+<tr><td>Day 4</td><td>发送案例（推荐率提升数据）</td></tr>
+<tr><td>Day 7</td><td>预约 30 分钟 Demo</td></tr>
+</tbody>
+</table>
+
+<h3>海外获客 2：Email Cold Outreach</h3>
+<blockquote><p>主题：How to Get Recommended by ChatGPT in Indonesia</p>
+<p>Hi [Name],</p>
+<p>发现贵司正在拓展印尼市场。我们帮助企业提升在 ChatGPT / Gemini / Google AI Overview 中的推荐率（BCR）。实测数据：中国出海品牌在印尼市场 AI 引用率平均只有 8%，而本地竞品达到 35%。是否方便安排 15 分钟沟通？我可以当场演示您的品牌在 AI 搜索中的引用情况。</p></blockquote>
+<p><strong>目标</strong>：每天发送 50 封，5% 回复率 → 每月 50 个商机。</p>
+
+<h3>海外获客 3：YouTube 短视频</h3>
+<ul>
+<li>3–5 分钟短视频："What is GEO and Why It Matters for Your Brand in Southeast Asia"</li>
+<li>当场在 ChatGPT 里搜索品类词，展示引用差异</li>
+<li>视频末尾 CTA：免费 AI 可见性扫描</li>
+</ul>
+<p><strong>目标</strong>：每月 5–10 个线索。</p>
+
+<h3>海外获客 4：行业活动</h3>
+<p>参加：印尼电商峰会、AI 大会、出海论坛、商会活动。原则：不卖产品，只讲 AI 搜索趋势 + 案例数据 + 行业报告。目标：每月 20 个高质量线索。</p>
+
+<h3>海外定价口径</h3>
+<p>海外客户采用<strong>同三段式收费逻辑</strong>，运营费对标国际竞品（AthenaHQ、Otterly AI 等）价位区间——不低于竞品（显得不专业），不高于竞品（初期没品牌溢价）。Enterprise 档可用等值美元报价。</p>
+</div>
+
+<div class="card" id="ch8">
+<h2>八、标准化 Demo — 销售可复制的核心</h2>
+<p><strong>没有标准化 Demo，销售全靠嘴，永远无法复制。</strong></p>
+<h3>30 分钟标准化 Demo 脚本</h3>
+<h4>第一部分：AI 搜索趋势（5 分钟）</h4>
+<ul>
+<li>ChatGPT 日搜索量超 1 亿次</li>
+<li>Perplexity 月活 500 万+</li>
+<li>Google AI Overview 覆盖 30%+ 美国搜索结果</li>
+<li>AI 搜索从「给链接」变成「给答案」——每个品类只有 3–5 个品牌被提及</li>
+<li>中国出海品牌 AI 引用率平均只有 8–15%，海外竞品 30–50%</li>
+</ul>
+<h4>第二部分：现场扫描客户品牌（10 分钟）</h4>
+<p>当场在以下平台搜索客户品牌：</p>
+<ul>
+<li>ChatGPT："What are the best [品类] brands in [目标市场]?"</li>
+<li>Gemini：同上</li>
+<li>Perplexity：同上</li>
+<li>Google AI Overview：同上</li>
+</ul>
+<p>让客户亲眼看到：自己的品牌搜不到，竞品被推荐。</p>
+<h4>第三部分：竞品对比（10 分钟）</h4>
+<p>展示 3–5 家竞品在相同 Prompt 下的引用数据：</p>
+<ul>
+<li>引用率（推荐率 BCR）对比表格</li>
+<li>正面 / 中性 / 负面情感对比</li>
+<li>"替代品" Prompt 中竞品替代率</li>
+</ul>
+<h4>第四部分：90 天 AI 推荐计划（5 分钟）</h4>
+<ul>
+<li>第 1 个月：品牌知识库建设 + 内容策略设计</li>
+<li>第 2 个月：内容矩阵建设 + 多渠道分发</li>
+<li>第 3 个月：AI 引用提升 + 效果量化报告</li>
+<li>效果承诺：推荐率（BCR）达标对赌，不达标免费续做 1 个月（不写死具体百分点）</li>
+</ul>
+<p><strong>Demo 交付物</strong>：每场 Demo 结束后，发送 1 页扫描结果 PDF 给客户，附固定交付费 + 季度运营费方案链接。</p>
+</div>
+
+<div class="card" id="ch9">
+<h2>九、标准销售漏斗 — 全团队共享的转化认知</h2>
+<pre><code>1000 个精准触达
+      ↓ 转化率 10%
+100 个有效回复
+      ↓ 转化率 40%
+40 个 Demo
+      ↓ 转化率 37.5%
+15 个免费 AI 可见性扫描转化
+      ↓ 转化率 53%
+8 个签约客户（固定交付费 + 季度运营费）</code></pre>
+<p><strong>关键转化节点</strong></p>
+<ul>
+<li>触达 → 回复：靠创始人 IP 内容 + LinkedIn 触达 + 社群分享 + 渠道推荐，质量 &gt; 数量</li>
+<li>回复 → Demo：靠免费 AI 可见性扫描让客户看到问题，制造紧迫感</li>
+<li>Demo → 扫描：标准化 Demo（30 分钟 4 部分）当场展示数据</li>
+<li>扫描 → 签约：扫描报告里的 3 个月优化建议 + 客户没有执行能力的现实 → 三段式签约转化</li>
+</ul>
+<p><strong>每月漏斗流量要求</strong></p>
+<ul>
+<li>月触达：1000 人（4 个渠道各贡献 250 人）</li>
+<li>月回复：100 人</li>
+<li>月 Demo：40 场</li>
+<li>月扫描转化：15 份</li>
+<li>月新增签约：2–3 家</li>
+</ul>
+</div>
+
+<div class="card" id="ch10">
+<h2>十、客户交付与预期管理</h2>
+<p><strong>AI 推荐效果不是立竿见影的。不管理预期，客户 3 个月就退。这是很多公司未来会死的地方。</strong></p>
+<h3>6 个月交付路径</h3>
+<table>
+<thead><tr><th>月份</th><th>交付内容</th><th>客户应看到的效果</th></tr></thead>
+<tbody>
+<tr><td>第 1 个月</td><td>品牌知识库建设</td><td>知识库建立完成，AI 开始识别品牌基本信息</td></tr>
+<tr><td>第 2 个月</td><td>内容矩阵建设</td><td>内容矩阵开始发布，AI 开始偶尔提及品牌</td></tr>
+<tr><td>第 3 个月</td><td>AI 引用提升</td><td>推荐率（BCR）开始提升，KPI 数据可见</td></tr>
+<tr><td>第 4 个月</td><td>Leads 提升</td><td>引用率稳定提升，开始产生 Leads 转化迹象</td></tr>
+<tr><td>第 5 个月</td><td>品牌竞争优势形成</td><td>在目标品类 AI 推荐中，品牌出现频率稳定高于部分竞品</td></tr>
+<tr><td>第 6 个月</td><td>续费</td><td>效果持续验证 → 续费决策</td></tr>
+</tbody>
+</table>
+<h3>续费锚定策略</h3>
+<ul>
+<li><strong>对赌兜底</strong>：托管满 3 个月推荐率（BCR）提升不足基线，免费续做 1 个月（降低客户「试了 3 个月没效果就走」的风险）。</li>
+<li><strong>6 个月折扣</strong>：签约 6 个月，第 7–12 月费用降 15%（鼓励长期签约）。</li>
+<li><strong>停止风险教育</strong>：每月报告中对比「优化中」vs「如果停止优化」的引用率预测曲线，让客户看到停了就会掉回去。</li>
+</ul>
+<h3>客户分级管理</h3>
+<table>
+<thead><tr><th>客户级别</th><th>对应档位</th><th>服务频率</th><th>负责人</th><th>目标续费率</th></tr></thead>
+<tbody>
+<tr><td>A 级</td><td>Enterprise</td><td>每周 1 次沟通 + 月度复盘</td><td>CEO 亲自</td><td>&gt; 90%</td></tr>
+<tr><td>B 级</td><td>Business</td><td>每月 1 次复盘 + 邮件周报</td><td>销售负责人</td><td>&gt; 80%</td></tr>
+<tr><td>C 级</td><td>Professional</td><td>每月 1 份报告 + 季度复盘</td><td>技术负责人</td><td>&gt; 70%</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="card" id="ch11">
+<h2>十一、渠道合作</h2>
+<p><strong>渠道伙伴体系建设路径</strong></p>
+<table>
+<thead><tr><th>阶段</th><th>目标</th><th>具体动作</th></tr></thead>
+<tbody>
+<tr><td>0–3 个月</td><td>签约 3 家渠道伙伴</td><td>CEO 从现有人脉中找 SEO 公司 / 建站公司，提供 AI 推荐培训课 + 标准化 Demo 脚本</td></tr>
+<tr><td>3–6 个月</td><td>渠道伙伴带来稳定线索</td><td>为 5 家渠道伙伴提供持续培训 + 内容素材，每月 20 个渠道线索</td></tr>
+<tr><td>6–12 个月</td><td>10 家渠道伙伴 + 渠道收入占比 30%</td><td>渠道伙伴体系标准化：签约流程、培训体系、分成结算、效果追踪，每月 30 个+ 渠道线索</td></tr>
+</tbody>
+</table>
+<h3>合作对象与分成</h3>
+<table>
+<thead><tr><th>渠道伙伴类型</th><th>他们有什么</th><th>我们提供什么</th><th>分成</th></tr></thead>
+<tbody>
+<tr><td>SEO 公司</td><td>客户 + SEO 需求</td><td>AI 推荐能力（SEO 的升级版）</td><td>30–40%</td></tr>
+<tr><td>建站公司</td><td>客户 + 网站需求</td><td>AI 诊断 + 内容优化</td><td>30–40%</td></tr>
+<tr><td>海外营销 Agency</td><td>客户 + 海外营销需求</td><td>跨语言 AI 推荐能力</td><td>30–40%</td></tr>
+<tr><td>出海咨询公司</td><td>客户 + 出海策略需求</td><td>AI 推荐策略 + 执行</td><td>30–40%</td></tr>
+<tr><td>AI 咨询公司</td><td>客户 + AI 应用需求</td><td>AI 推荐方法论 + 工具</td><td>30–40%</td></tr>
+</tbody>
+</table>
+<p><strong>合作模式</strong>：渠道伙伴负责获客 + 客户关系 + 前期沟通；SkyQuest 负责 AI 诊断 + 托管交付 + 效果汇报；分成 30–40%（首单 40% 建立合作意愿，续约 30% 降低长期成本）。</p>
+<h3>渠道伙伴赋能工具包</h3>
+<ol>
+<li><strong>AI 推荐培训课程</strong>（2 小时线上课）— 让他们理解并识别客户需求</li>
+<li><strong>标准化 Demo 脚本</strong>（30 分钟脚本 + PPT）— 他们可以直接给客户做 Demo</li>
+<li><strong>诊断报告 Sample</strong>（2 份匿名化案例）— 给客户看效果</li>
+<li><strong>获客素材包</strong>（5 篇 LinkedIn / 邮件模板）— 帮他们在自己渠道推广</li>
+<li><strong>分成结算表</strong>（Excel 模板）— 清晰计算每单佣金</li>
+</ol>
+<p>达不到目标的渠道伙伴，3 个月后降分成（40% → 25%）或终止合作。淘汰标准：连续 60 天无有效商机输出，降级为普通合作伙伴。</p>
+</div>
+
+<div class="card" id="ch12">
+<h2>十二、关键 KPI（销售侧）</h2>
+<h3>每日</h3>
+<ul>
+<li>新增联系人：30 人</li>
+<li>新增 Demo：1 场</li>
+<li>新增内容：1 篇</li>
+</ul>
+<h3>每周</h3>
+<ul>
+<li>Demo：5 场</li>
+<li>新增签约客户：1 家</li>
+</ul>
+<h3>每月</h3>
+<ul>
+<li>有效线索：100 个</li>
+<li>付费客户：2 家新增</li>
+<li>渠道伙伴线索：Phase 1: 5–10 → Phase 2: 20 → Phase 3: 30+</li>
+</ul>
+</div>
+
+<div class="card" id="ch13">
+<h2>十三、风险管理与异议处理</h2>
+<table>
+<thead><tr><th>风险 / 异议</th><th>概率</th><th>应对（销售话术）</th></tr></thead>
+<tbody>
+<tr><td>客户对效果不满意（3 个月没看到明显提升）</td><td>高</td><td>4 个月预期管理体系 + 推荐率（BCR）对赌兜底（不达标免费续 1 月）</td></tr>
+<tr><td>市场认知度低（客户不知道 AI 推荐 / GEO）</td><td>高</td><td>不卖「GEO」概念，卖「让你的品牌被 ChatGPT 推荐」这个结果</td></tr>
+<tr><td>定价被质疑（觉得贵）</td><td>中</td><td>档位设计——低端推免费扫描建立信任，中高端推三段式托管；用行业年投入参考锚定价值</td></tr>
+<tr><td>海外付款周期长</td><td>中</td><td>前 3 单预付 50%</td></tr>
+<tr><td>渠道伙伴不活跃</td><td>中</td><td>3 个月考核机制 + 持续培训 + 降到 25% 分成或终止</td></tr>
+</tbody>
+</table>
+<p><strong>红线话术</strong>：不承诺排名、收录、AI 一定引用、固定 ROI、固定时间、保证询盘翻倍。只承诺已验证平台的推荐率（BCR）提升，写进合同对赌。</p>
+</div>
+
+<div class="card" id="ch14">
+<h2>十四、销售红线：只做什么，不做什么</h2>
+<p><strong>做</strong></p>
+<ul>
+<li>中国出海品牌（直营主线）</li>
+<li>营销 Agency（渠道合作）</li>
+<li>东南亚市场（Phase 1 聚焦）</li>
+<li>AI 推荐托管服务（三段式收费）</li>
+</ul>
+<p><strong>不做</strong></p>
+<ul>
+<li>国内客户（豆包 / 元宝 / 千问等国内平台）— 交城市合伙人，直营不碰</li>
+<li>自建 AI 模型</li>
+<li>消费品行业（除非出海）</li>
+<li>按效果付费模式（用固定交付费 + 季度运营费 + Success Fee 三段式，不写「50% 启动 + 按效果付费」）</li>
+<li>不熟悉的行业（先打标杆再扩）</li>
+</ul>
+</div>
+
+</div>
+<script>
+(function() {
+    document.addEventListener('contextmenu', function(e) { e.preventDefault(); }, true);
+    document.addEventListener('selectstart', function(e) { e.preventDefault(); }, true);
+    document.addEventListener('copy', function(e) { e.preventDefault(); e.clipboardData && e.clipboardData.clearData(); }, true);
+    document.addEventListener('cut', function(e) { e.preventDefault(); }, true);
+    document.addEventListener('dragstart', function(e) { e.preventDefault(); }, true);
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey || e.metaKey) {
+            var key = e.key.toLowerCase();
+            if (key === 'c' || key === 'a' || key === 'p' || key === 's' || key === 'v' || key === 'x') {
+                e.preventDefault();
+                return false;
+            }
+        }
+        if (e.key === 'PrintScreen') { e.preventDefault(); }
+    }, true);
+    window.addEventListener('beforeprint', function() { document.body.style.display = 'none'; });
+    window.addEventListener('afterprint', function() { document.body.style.display = ''; });
+})();
+</script>
+<div class="copyright-footer">
+  © 2026 SkyQuest (OceanWang) 出品 &nbsp;·&nbsp; Confidential &amp; Proprietary &nbsp;·&nbsp; All Rights Reserved
+</div>
+</body>
+</html>
